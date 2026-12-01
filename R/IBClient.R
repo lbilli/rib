@@ -299,6 +299,10 @@ IBClient <- R6Class("IBClient",
         if(!is.na(order[[n]]))
           o[[n]] <- order[[n]]
 
+      if(self$serVersion < EARLY_SESSION)
+        for(n in c("includeEarly", "conditionsIncludeEarly"))
+          if(o$has(n)) stop("Order parameter not supported: ", n)
+
       ao <- RProtoBuf::new(IBProto.AttachedOrders)
 
       for(n in attachedorders) {
